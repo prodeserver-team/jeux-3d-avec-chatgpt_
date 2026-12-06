@@ -458,7 +458,7 @@
         if(!coin.visible) return;
         coin.rotation.y+=dt*2.3;
         coin.position.y=1.25+Math.sin(elapsed*2.3+coin.userData.phase)*.15;
-        if(player.position.distanceTo(coin.position)<1.35) {
+        if(Math.hypot(player.position.x-coin.position.x, player.position.z-coin.position.z)<1.25) {
           coin.visible=false;
           score++;
           updateHud();
